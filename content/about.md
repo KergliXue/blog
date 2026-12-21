@@ -1,3 +1,3 @@
 # ~/blog
 
-写代码，做音乐，偶尔造一把键盘。
+coder | producer 
