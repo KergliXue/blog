@@ -8,7 +8,8 @@ async function verify(){
   page.on("pageerror",console.error)
   page.setDefaultTimeout(3000)
   await page.goto(pathToFileURL(__dirname+'/index.html').href)
-  assert.equal(await page.textContent('h1'),'~/blog')
+  assert(await page.textContent('h1'))
+  assert(await page.isVisible('article .markdown'))
   const latest=page.locator('section .library div:nth-child(2) button').first()
   if(!await latest.count())return
   const path=await latest.getAttribute('title')

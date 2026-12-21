@@ -35,7 +35,7 @@ details .tracks{display:block;position:absolute;top:100%;left:0;width:max(100%,1
 .record header,.record footer{color:#aebed2;border-color:#4c566a}
 .record header strong{color:#8fbcbb;font-size:23px}
 .record nav .active,.record #path,.record #mode,.record button:hover{color:#88c0d0}
-.record main{padding:clamp(52px,15vh,180px) 5vw 6vh;gap:7vw}
+.record main{padding:clamp(24px,5vh,64px) 5vw 6vh;gap:7vw}
 .record section{width:min(18vw,212px);z-index:2}
 .record .controls{font-size:11px;color:#d8dee9}
 .record .cover{color:#2e3440}
@@ -161,6 +161,17 @@ details .tracks{display:block;position:absolute;top:100%;left:0;width:max(100%,1
 .controls span,.record .cover strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .controls span{min-width:0;max-width:60%}
 #path{overflow-wrap:anywhere}
+
+@media(prefers-reduced-motion:no-preference){
+ html{background:#2e3440}
+ ::view-transition-old(root){animation:reader-out 115ms ease-out both;mix-blend-mode:normal}
+ ::view-transition-new(root){animation:reader-in 230ms cubic-bezier(.2,.7,.25,1) 65ms both;mix-blend-mode:normal}
+ @keyframes reader-out{to{opacity:0}}
+ @keyframes reader-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+ @supports not selector(::view-transition-new(root)){
+  .record.reading article{animation:reader-in 220ms ease-out both}
+ }
+}
 </style>
 <header><strong>Kergli Records</strong></header>
 <main></main><div id="log" role=status></div>
@@ -174,10 +185,14 @@ const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll(
 let dir='',idx=0,g=false
 const tree=()=>dir?files[dir]:files,keys=()=>dir?Object.keys(tree()):['about.md',...Object.keys(files).filter(n=>n!=='about.md')],isDir=k=>typeof tree()[k]==='object'
 let style
-function wordmark(){
+function wordmark(text){
  const title=document.createElement('h1')
  title.className='shellmark'
- title.innerHTML='<span>~/</span>blog'
+ if(text.startsWith('~/')){
+  const prefix=document.createElement('span')
+  prefix.textContent='~/'
+  title.append(prefix,text.slice(2))
+ }else title.textContent=text
  return title
 }
 const finder=$('#finder'),q=$('#finder input'),rows=$('#rows')
@@ -216,7 +231,11 @@ function go(path){
  let parts=path.split('/'),name=parts.pop()
  dir=parts.join('/');idx=keys().indexOf(name)
  reading=style==='record'&&!isDir(name)
- finder.close();input.blur();log.textContent='';render();window.scrollTo(0,0)
+ finder.close();input.blur();log.textContent=''
+ const show=()=>{render();window.scrollTo(0,0)}
+ if(reading&&document.startViewTransition&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+  document.startViewTransition(show)
+ }else show()
 }
 function browse(search){
  active=[dir,keys()[idx]].filter(Boolean).join('/')
@@ -330,13 +349,10 @@ function reader(k){
  $('section').append(bar);sidebar(k)
  let page=document.createElement('article');m.append(page)
  let data=tree()[k],folder=isDir(k)
- let [title,...body]=folder?[k]:data.split('\n\n')
- page.innerHTML='<small>LINER NOTES　 /　 '+(dir||'HOME').toUpperCase()+'　 ·　 '+(folder?'目录':k)+'</small><h1>'+title+'</h1>'
- if(k==='about.md'){
-   page.querySelector('h1').replaceWith(wordmark())
-   page.querySelector('small').textContent='SIDE A　 /　 01　　 ~/about.md'
-   body=['写代码，做音乐，偶尔造一把键盘。']
- }
+ const title=folder?k:data.split('\n')[0]
+ page.innerHTML='<small></small><h1></h1>'
+ if(!dir&&!folder)page.querySelector('h1').replaceWith(wordmark(title))
+ else page.querySelector('h1').textContent=title
  let trail=page.querySelector('small')
  trail.className='trail'
  trail.replaceChildren()
@@ -349,13 +365,13 @@ function reader(k){
    trail.append('  ›  ',parent)
  }
  trail.append('  ›  '+k)
- if(dir){
+ if(!folder){
   const content=document.createElement('div')
   content.className='markdown'
-  content.innerHTML=html[dir+'/'+k]
+  content.innerHTML=html[dir?dir+'/'+k:k]
   page.append(content)
- }else for(let t of body){let el=document.createElement(t.startsWith('## ')?'h2':'p');el.textContent=t.replace(/^## /,'');page.append(el)}
- function link(name,fn){let b=document.createElement('button');b.textContent=name+'　↗';b.onclick=()=>{fn();window.scrollTo(0,0)};page.append(b)}
+ }
+ function link(name,fn){let b=document.createElement('button');b.textContent=name+'　↗';b.onclick=fn;page.append(b)}
  if(folder)Object.keys(data).forEach((n,i)=>link(data[n].split('\n')[0],()=>go(k+'/'+n)))
  else if(!dir){
   const latest=latestPaths[0]

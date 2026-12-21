@@ -35,7 +35,7 @@ details .tracks{display:block;position:absolute;top:100%;left:0;width:max(100%,1
 .record header,.record footer{color:#aebed2;border-color:#4c566a}
 .record header strong{color:#8fbcbb;font-size:23px}
 .record nav .active,.record #path,.record #mode,.record button:hover{color:#88c0d0}
-.record main{padding:clamp(52px,15vh,180px) 5vw 6vh;gap:7vw}
+.record main{padding:clamp(24px,5vh,64px) 5vw 6vh;gap:7vw}
 .record section{width:min(18vw,212px);z-index:2}
 .record .controls{font-size:11px;color:#d8dee9}
 .record .cover{color:#2e3440}
@@ -161,6 +161,17 @@ details .tracks{display:block;position:absolute;top:100%;left:0;width:max(100%,1
 .controls span,.record .cover strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .controls span{min-width:0;max-width:60%}
 #path{overflow-wrap:anywhere}
+
+@media(prefers-reduced-motion:no-preference){
+ html{background:#2e3440}
+ ::view-transition-old(root){animation:reader-out 115ms ease-out both;mix-blend-mode:normal}
+ ::view-transition-new(root){animation:reader-in 230ms cubic-bezier(.2,.7,.25,1) 65ms both;mix-blend-mode:normal}
+ @keyframes reader-out{to{opacity:0}}
+ @keyframes reader-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+ @supports not selector(::view-transition-new(root)){
+  .record.reading article{animation:reader-in 220ms ease-out both}
+ }
+}
 </style>
 <header><strong>Kergli Records</strong></header>
 <main></main><div id="log" role=status></div>
@@ -169,15 +180,19 @@ details .tracks{display:block;position:absolute;top:100%;left:0;width:max(100%,1
 <dialog id="treeBox" aria-label="文件树"><header>分栏浏览<button onclick="box.close()">关闭 Esc</button></header></dialog>
 <script>
 const $=s=>document.querySelector(s),input=$('input'),log=$('#log'),m=$('main')
-const {files,html,latestPaths}={"files":{"about.md":"Kergli\n\n写代码，做音乐，偶尔造一把键盘。","worokout":{"2026-Dec-27-opengym.md":"openGym\n\n## Begin\n\n恢复健身已经有两个多月了吧，期间算起来尝试过用的记录app不在少数，但是并没有找到一个非常合适的。\n\n可能是作为程序员的挑剔，觉得市面上的要么缺这个要么缺那个的，商用的完全是乱糟糟的感觉。\n\n于是一直想自己做一款，虽然自己还在完全小白，但是既然只要有了很多动作的数据做一个app出来就可以很方便的查看动作要领，锻炼的肌群，还想加入ai agent的功能，喂足够多的数据就可以拥有一个专家了吧。\n\n想法是好的，于是就开始浪费token，买服务器，注册微信小程序什么的。\n\n## 挫折\n\n但是完全太麻烦了啊！！\n\n要注册域名，要备案很多东西，即使就是想自己用的方便，在ios上的诸多限制让我不得不开始算一算究竟会花费多少钱。\n\n而且居然在注册小程序的时候发现个人开发者即使使用的deepseek官方的api也不可以提供ai服务！\n\n## 尝试\n\n于是我在逛github的时候发现了这款项目`openGym`\n\n- 开源 免费 动作库庞大 可以自托管\n\n这完全符合我一开始的想象！\n\n今天已经尝试使用了，周一的训练完全使用`openGym`进行记录\n\n其实今天可能是感冒，状态并不是特别的好，关于训练的note就不分享出来了，总而言之`openGym`同样拥有note功能，以后分享具体的使用体验"}},"html":{"worokout/2026-Dec-27-opengym.md":"\u003ch2>Begin\u003c/h2>\n\u003cp>恢复健身已经有两个多月了吧，期间算起来尝试过用的记录app不在少数，但是并没有找到一个非常合适的。\u003c/p>\n\u003cp>可能是作为程序员的挑剔，觉得市面上的要么缺这个要么缺那个的，商用的完全是乱糟糟的感觉。\u003c/p>\n\u003cp>于是一直想自己做一款，虽然自己还在完全小白，但是既然只要有了很多动作的数据做一个app出来就可以很方便的查看动作要领，锻炼的肌群，还想加入ai agent的功能，喂足够多的数据就可以拥有一个专家了吧。\u003c/p>\n\u003cp>想法是好的，于是就开始浪费token，买服务器，注册微信小程序什么的。\u003c/p>\n\u003ch2>挫折\u003c/h2>\n\u003cp>但是完全太麻烦了啊！！\u003c/p>\n\u003cp>要注册域名，要备案很多东西，即使就是想自己用的方便，在ios上的诸多限制让我不得不开始算一算究竟会花费多少钱。\u003c/p>\n\u003cp>而且居然在注册小程序的时候发现个人开发者即使使用的deepseek官方的api也不可以提供ai服务！\u003c/p>\n\u003ch2>尝试\u003c/h2>\n\u003cp>于是我在逛github的时候发现了这款项目\u003ccode>openGym\u003c/code>\u003c/p>\n\u003cul>\n\u003cli>开源 免费 动作库庞大 可以自托管\u003c/li>\n\u003c/ul>\n\u003cp>这完全符合我一开始的想象！\u003c/p>\n\u003cp>今天已经尝试使用了，周一的训练完全使用\u003ccode>openGym\u003c/code>进行记录\u003c/p>\n\u003cp>其实今天可能是感冒，状态并不是特别的好，关于训练的note就不分享出来了，总而言之\u003ccode>openGym\u003c/code>同样拥有note功能，以后分享具体的使用体验\u003c/p>\n"},"latestPaths":["worokout/2026-Dec-27-opengym.md"]}
+const {files,html,latestPaths}={"files":{"about.md":"~/blog\n\n写代码，做音乐，偶尔造一把键盘。","worokout":{"2026-Dec-27-opengym.md":"openGym\n\n## Begin\n\n恢复健身已经有两个多月了吧，期间算起来尝试过用的记录app不在少数，但是并没有找到一个非常合适的。\n\n可能是作为程序员的挑剔，觉得市面上的要么缺这个要么缺那个的，商用的完全是乱糟糟的感觉。\n\n于是一直想自己做一款，虽然自己还在完全小白，但是既然只要有了很多动作的数据做一个app出来就可以很方便的查看动作要领，锻炼的肌群，还想加入ai agent的功能，喂足够多的数据就可以拥有一个专家了吧。\n\n想法是好的，于是就开始浪费token，买服务器，注册微信小程序什么的。\n\n## 挫折\n\n但是完全太麻烦了啊！！\n\n要注册域名，要备案很多东西，即使就是想自己用的方便，在ios上的诸多限制让我不得不开始算一算究竟会花费多少钱。\n\n而且居然在注册小程序的时候发现个人开发者即使使用的deepseek官方的api也不可以提供ai服务！\n\n## 尝试\n\n于是我在逛github的时候发现了这款项目`openGym`\n\n- 开源 免费 动作库庞大 可以自托管\n\n这完全符合我一开始的想象！\n\n今天已经尝试使用了，周一的训练完全使用`openGym`进行记录\n\n其实今天可能是感冒，状态并不是特别的好，关于训练的note就不分享出来了，总而言之`openGym`同样拥有note功能，以后分享具体的使用体验"}},"html":{"about.md":"\u003cp>写代码，做音乐，偶尔造一把键盘。\u003c/p>\n","worokout/2026-Dec-27-opengym.md":"\u003ch2>Begin\u003c/h2>\n\u003cp>恢复健身已经有两个多月了吧，期间算起来尝试过用的记录app不在少数，但是并没有找到一个非常合适的。\u003c/p>\n\u003cp>可能是作为程序员的挑剔，觉得市面上的要么缺这个要么缺那个的，商用的完全是乱糟糟的感觉。\u003c/p>\n\u003cp>于是一直想自己做一款，虽然自己还在完全小白，但是既然只要有了很多动作的数据做一个app出来就可以很方便的查看动作要领，锻炼的肌群，还想加入ai agent的功能，喂足够多的数据就可以拥有一个专家了吧。\u003c/p>\n\u003cp>想法是好的，于是就开始浪费token，买服务器，注册微信小程序什么的。\u003c/p>\n\u003ch2>挫折\u003c/h2>\n\u003cp>但是完全太麻烦了啊！！\u003c/p>\n\u003cp>要注册域名，要备案很多东西，即使就是想自己用的方便，在ios上的诸多限制让我不得不开始算一算究竟会花费多少钱。\u003c/p>\n\u003cp>而且居然在注册小程序的时候发现个人开发者即使使用的deepseek官方的api也不可以提供ai服务！\u003c/p>\n\u003ch2>尝试\u003c/h2>\n\u003cp>于是我在逛github的时候发现了这款项目\u003ccode>openGym\u003c/code>\u003c/p>\n\u003cul>\n\u003cli>开源 免费 动作库庞大 可以自托管\u003c/li>\n\u003c/ul>\n\u003cp>这完全符合我一开始的想象！\u003c/p>\n\u003cp>今天已经尝试使用了，周一的训练完全使用\u003ccode>openGym\u003c/code>进行记录\u003c/p>\n\u003cp>其实今天可能是感冒，状态并不是特别的好，关于训练的note就不分享出来了，总而言之\u003ccode>openGym\u003c/code>同样拥有note功能，以后分享具体的使用体验\u003c/p>\n"},"latestPaths":["worokout/2026-Dec-27-opengym.md"]}
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let dir='',idx=0,g=false
 const tree=()=>dir?files[dir]:files,keys=()=>dir?Object.keys(tree()):['about.md',...Object.keys(files).filter(n=>n!=='about.md')],isDir=k=>typeof tree()[k]==='object'
 let style
-function wordmark(){
+function wordmark(text){
  const title=document.createElement('h1')
  title.className='shellmark'
- title.innerHTML='<span>~/</span>blog'
+ if(text.startsWith('~/')){
+  const prefix=document.createElement('span')
+  prefix.textContent='~/'
+  title.append(prefix,text.slice(2))
+ }else title.textContent=text
  return title
 }
 const finder=$('#finder'),q=$('#finder input'),rows=$('#rows')
@@ -216,7 +231,11 @@ function go(path){
  let parts=path.split('/'),name=parts.pop()
  dir=parts.join('/');idx=keys().indexOf(name)
  reading=style==='record'&&!isDir(name)
- finder.close();input.blur();log.textContent='';render();window.scrollTo(0,0)
+ finder.close();input.blur();log.textContent=''
+ const show=()=>{render();window.scrollTo(0,0)}
+ if(reading&&document.startViewTransition&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+  document.startViewTransition(show)
+ }else show()
 }
 function browse(search){
  active=[dir,keys()[idx]].filter(Boolean).join('/')
@@ -330,13 +349,10 @@ function reader(k){
  $('section').append(bar);sidebar(k)
  let page=document.createElement('article');m.append(page)
  let data=tree()[k],folder=isDir(k)
- let [title,...body]=folder?[k]:data.split('\n\n')
- page.innerHTML='<small>LINER NOTES　 /　 '+(dir||'HOME').toUpperCase()+'　 ·　 '+(folder?'目录':k)+'</small><h1>'+title+'</h1>'
- if(k==='about.md'){
-   page.querySelector('h1').replaceWith(wordmark())
-   page.querySelector('small').textContent='SIDE A　 /　 01　　 ~/about.md'
-   body=['写代码，做音乐，偶尔造一把键盘。']
- }
+ const title=folder?k:data.split('\n')[0]
+ page.innerHTML='<small></small><h1></h1>'
+ if(!dir&&!folder)page.querySelector('h1').replaceWith(wordmark(title))
+ else page.querySelector('h1').textContent=title
  let trail=page.querySelector('small')
  trail.className='trail'
  trail.replaceChildren()
@@ -349,13 +365,13 @@ function reader(k){
    trail.append('  ›  ',parent)
  }
  trail.append('  ›  '+k)
- if(dir){
+ if(!folder){
   const content=document.createElement('div')
   content.className='markdown'
-  content.innerHTML=html[dir+'/'+k]
+  content.innerHTML=html[dir?dir+'/'+k:k]
   page.append(content)
- }else for(let t of body){let el=document.createElement(t.startsWith('## ')?'h2':'p');el.textContent=t.replace(/^## /,'');page.append(el)}
- function link(name,fn){let b=document.createElement('button');b.textContent=name+'　↗';b.onclick=()=>{fn();window.scrollTo(0,0)};page.append(b)}
+ }
+ function link(name,fn){let b=document.createElement('button');b.textContent=name+'　↗';b.onclick=fn;page.append(b)}
  if(folder)Object.keys(data).forEach((n,i)=>link(data[n].split('\n')[0],()=>go(k+'/'+n)))
  else if(!dir){
   const latest=latestPaths[0]

@@ -1,8 +1,13 @@
 import fs from 'node:fs'
 import MarkdownIt from 'markdown-it'
 const read=file=>fs.readFileSync(file,'utf8')
-const files={'about.md':'Kergli\n\n写代码，做音乐，偶尔造一把键盘。'}
-const html={}
+const about=read('content/about.md').replaceAll('\r','').trim()
+const [,heading,intro]=about.match(/^# +([^\n]+)\n?([\s\S]*)$/)||[null,'~/blog',about]
+const files={'about.md':heading+'\n\n'+intro.trim()}
+const aboutMd=new MarkdownIt({html:false})
+const normalizeAbout=aboutMd.normalizeLink
+aboutMd.normalizeLink=href=>normalizeAbout(/^(?:[a-z]+:|#|\/)/i.test(href)?href:'content/'+href)
+const html={'about.md':aboutMd.render(intro.trim())}
 const recent=[]
 for(const folder of fs.readdirSync('content',{withFileTypes:true})){
  const group=folder.name
@@ -39,4 +44,4 @@ for(const folder of fs.readdirSync('content',{withFileTypes:true})){
 const latestPaths=recent.sort((a,b)=>b.time-a.time).slice(0,5).map(item=>item.path)
 const json=JSON.stringify({files,html,latestPaths}).replaceAll('<','\\u003c')
 fs.writeFileSync('index.html',read('template.html').replace('/*CONTENT*/',()=>json))
-console.log('已生成 index.html，共 '+Object.keys(html).length+' 篇')
+console.log('已生成 index.html，共 '+recent.length+' 篇')
